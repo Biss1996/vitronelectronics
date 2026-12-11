@@ -1,13 +1,7 @@
-# DigitalOcean App Platform spec.
-# Create the app with:  doctl apps create --spec .do/app.yaml
-# Before that, replace YOUR_GITHUB_USER below. Set JWT_SECRET and SPACES_* in the
-# dashboard (Settings → api → Environment Variables) — never commit real secrets.
 
 name: vitron
-region: fra
+region: lon
 
-# One domain for everything: /api/* goes to the backend, everything else to the
-# frontend. No CORS needed.
 ingress:
   rules:
     - component:
@@ -33,7 +27,6 @@ services:
     http_port: 4000
     instance_count: 1
     instance_size_slug: apps-s-1vcpu-0.5gb
-    # App Platform restarts the instance if this stops answering.
     health_check:
       http_path: /api/health
       initial_delay_seconds: 15
@@ -46,7 +39,7 @@ services:
         value: production
       - key: DATABASE_URL
         scope: RUN_TIME
-        value: ${db.DATABASE_URL}
+        value: ${prod-db.DATABASE_URL}
       - key: JWT_SECRET
         scope: RUN_TIME
         type: SECRET
@@ -61,7 +54,7 @@ services:
         value: ""
       - key: SPACES_BUCKET
         scope: RUN_TIME
-        value: ""
+        value: vitron-images
       - key: SPACES_REGION
         scope: RUN_TIME
         value: fra1
@@ -70,7 +63,7 @@ services:
         value: https://fra1.digitaloceanspaces.com
       - key: SPACES_PUBLIC_URL
         scope: RUN_TIME
-        value: ""
+        value: https://vitron-images.fra1.digitaloceanspaces.com
 
 static_sites:
   - name: web
@@ -81,13 +74,13 @@ static_sites:
     source_dir: frontend
     build_command: bun run build
     output_dir: dist
-    # Single-page app: unknown paths (e.g. /product/x) load index.html.
     catchall_document: index.html
 
 databases:
-  # A development database to start with. For real traffic, create a Managed
-  # PostgreSQL cluster (daily backups, failover) and attach it under the same name.
-  - name: db
+  - name: prod-db
     engine: PG
     version: "16"
-    production: false
+    production: true
+    cluster_name: vitron-postgres
+    db_name: defaultdb
+    db_user: doadmin
