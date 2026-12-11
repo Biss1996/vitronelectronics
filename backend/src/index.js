@@ -115,7 +115,12 @@ const server = Bun.serve({
 
 console.log(`[vitron-api] listening on http://localhost:${server.port} (${config.isProd ? "production" : "development"})`);
 console.log(`[vitron-api] image storage: ${spacesEnabled ? "DigitalOcean Spaces" : "local folder " + config.uploadDir}`);
-
+console.log("[vitron-api] Spaces environment check:", {
+  key: Boolean(process.env.SPACES_KEY),
+  secret: Boolean(process.env.SPACES_SECRET),
+  bucket: Boolean(process.env.SPACES_BUCKET),
+  endpoint: Boolean(process.env.SPACES_ENDPOINT),
+});
 // Graceful shutdown: App Platform sends SIGTERM before replacing an instance.
 async function shutdown(signal) {
   if (shuttingDown) return;
