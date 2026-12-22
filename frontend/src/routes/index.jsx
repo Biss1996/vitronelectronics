@@ -165,24 +165,7 @@ function Home() {
         <StoreLocation />
       </section>
 
-      {/* Brands marquee */}
-      {brands.length > 0 && (
-        <section className="border-y bg-white py-8">
-          <div className="container-x">
-            <p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Top brands we stock</p>
-          </div>
-          <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-            <div className="marquee flex w-max gap-4">
-              {[...brands, ...brands].map((b, i) => (
-                <Link key={`${b.name}-${i}`} to="/shop" search={{ brand: b.name }}
-                  className="whitespace-nowrap rounded-full border-2 border-border px-6 py-2.5 font-display text-lg font-bold text-zinc-400 transition-colors hover:border-primary hover:text-primary">
-                  {b.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+        
     </>
   );
 }
