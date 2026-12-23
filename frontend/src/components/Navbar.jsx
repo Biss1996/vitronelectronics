@@ -19,7 +19,7 @@ function SearchBox({ onDone, className = "" }) {
   return (
     <form onSubmit={submit} className={`group relative ${className}`} role="search">
       <FiSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search phones, TVs, laptops, appliances…"
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search TVs, Soundbars, Blenders, Fridges etc…"
         className="h-11 w-full rounded-full border-2 border-border bg-muted pl-11 pr-28 text-sm outline-none transition-all focus:border-primary focus:bg-white" aria-label="Search products" />
       <button className="absolute bottom-1 right-1 top-1 rounded-full bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark">Search</button>
     </form>
